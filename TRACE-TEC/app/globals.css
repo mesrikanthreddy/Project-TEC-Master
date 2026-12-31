@@ -1,0 +1,755 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Trace TEC design system
+ * ---------------------------------------------------------------------------
+ * Palette and typography are adapted from YTT Global's design context:
+ *   YTT-Global/lib/design-tokens.ts  (DESIGN.colors + DESIGN.darkColors)
+ *   YTT-Global/app/globals.css       (:root light tokens + html.dark overrides)
+ *
+ * Light is the default (matching ytt.global): white/sky surfaces, deep navy
+ * text and the cyan brand accent darkened just enough to stay legible as
+ * text (#1277A6, 4.98:1 on white). `html.dark` swaps every token to the
+ * navy-first dark palette: page #070F1D, surfaces #0D1A2E/#12213B/#1A3055,
+ * cyan accent #32ADE0. The anti-FOUC script in app/layout.tsx sets
+ * `html.dark` before paint from localStorage ("tracetec-theme").
+ *
+ * Technical artifacts (terminals, code blocks, evidence exhibits) stay dark
+ * in both themes — they are evidence panels, not page chrome.
+ */
+@theme inline {
+  --font-sans: var(--font-rethink), "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-rethink), "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* YTT palette — resolved at runtime so html.dark can override each token */
+  --color-ytt-page: var(--ytt-page);
+  --color-ytt-low: var(--ytt-low);
+  --color-ytt-mid: var(--ytt-mid);
+  --color-ytt-high: var(--ytt-high);
+  --color-ytt-pill: var(--ytt-pill);
+  --color-ytt-text: var(--ytt-text);
+  --color-ytt-body: var(--ytt-body);
+  --color-ytt-muted: var(--ytt-muted);
+  --color-ytt-sky: var(--ytt-sky);
+  --color-ytt-accent: var(--ytt-accent);
+  --color-ytt-accent-strong: var(--ytt-accent-strong);
+  --color-ytt-accent-ink: var(--ytt-accent-ink);
+  --color-ytt-accent-hover: var(--ytt-accent-hover);
+  --color-ytt-blue: var(--ytt-blue);
+  --color-ytt-indigo: var(--ytt-indigo);
+  --color-ytt-blue-mid: var(--ytt-blue-mid);
+  --color-ytt-blue-dark: var(--ytt-blue-dark);
+  --color-ytt-line: var(--ytt-line);
+  --color-ytt-line-strong: var(--ytt-line-strong);
+  --color-ytt-hairline: var(--ytt-hairline);
+
+  /* shadcn/ui semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-scan: scan 5.5s linear infinite;
+  --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
+  --animate-dash: dash 2.4s linear infinite;
+}
+
+/* ── Light theme (default) — mirrors YTT Global light surfaces ───────────── */
+:root {
+  color-scheme: light;
+
+  --ytt-page: #f4f9fd;
+  --ytt-low: #eaf3fb;
+  --ytt-mid: #ffffff;
+  --ytt-high: #dcecfb;
+  --ytt-pill: #e8f3fd;
+  --ytt-text: #0b2542;
+  --ytt-body: #33506c;
+  --ytt-muted: #4c6883;
+  --ytt-sky: #075985;
+  --ytt-accent: #1277a6;
+  --ytt-accent-strong: #0b5f86;
+  --ytt-accent-ink: #ffffff;
+  --ytt-accent-hover: #0b5f86;
+  --ytt-blue: #1e50a0;
+  --ytt-indigo: #2c3a7a;
+  --ytt-blue-mid: #2d72c0;
+  --ytt-blue-dark: #1e50a0;
+  --ytt-line: rgba(12, 74, 110, 0.14);
+  --ytt-line-strong: rgba(12, 74, 110, 0.28);
+  --ytt-hairline: rgba(12, 42, 71, 0.08);
+
+  /* Decorative surfaces */
+  --ytt-grid-line: rgba(12, 74, 110, 0.055);
+  --ytt-glow-1: rgba(50, 173, 224, 0.14);
+  --ytt-glow-2: rgba(115, 168, 255, 0.1);
+  --ytt-hero-stop: rgba(115, 168, 255, 0);
+  --ytt-hero-glow: rgba(115, 168, 255, 0.55);
+  --ytt-hero-base: #ffffff;
+  --ytt-dot: rgba(12, 74, 110, 0.12);
+  --ytt-card-shadow: 0 18px 50px -30px rgba(12, 42, 71, 0.22);
+  --ytt-card-hover-shadow: 0 24px 60px -32px rgba(18, 119, 166, 0.35);
+  --ytt-selection-bg: rgba(50, 173, 224, 0.24);
+  --ytt-selection-fg: #0b2542;
+  --ytt-prose-stripe: #f6fafe;
+  --ytt-code-figure-border: rgba(12, 74, 110, 0.18);
+  --ytt-code-figure-shadow: 0 18px 40px -28px rgba(12, 42, 71, 0.4);
+  --ytt-scrollbar-thumb: rgba(12, 74, 110, 0.24);
+
+  /* React Flow */
+  --ytt-flow-bg: #ffffff;
+  --ytt-flow-dot: rgba(12, 74, 110, 0.2);
+  --ytt-flow-edge: rgba(12, 74, 110, 0.4);
+  --ytt-flow-control-bg: #ffffff;
+  --ytt-flow-control-fg: #33506c;
+  --ytt-flow-control-hover-bg: #e8f3fd;
+  --ytt-flow-control-hover-fg: #0b2542;
+  --ytt-flow-control-border: rgba(12, 74, 110, 0.14);
+  --ytt-flow-control-shadow: 0 10px 30px -14px rgba(12, 42, 71, 0.35);
+  --ytt-flow-attribution: #6a869e;
+
+  /* Charts */
+  --ytt-chart-grid: rgba(12, 74, 110, 0.12);
+  --ytt-chart-axis: #33506c;
+  --ytt-chart-axis-muted: #5c7891;
+  --ytt-chart-cursor: rgba(50, 173, 224, 0.09);
+
+  /* shadcn/ui semantic tokens */
+  --background: #f4f9fd;
+  --foreground: #0b2542;
+  --card: #ffffff;
+  --card-foreground: #0b2542;
+  --popover: #ffffff;
+  --popover-foreground: #0b2542;
+  --primary: #1277a6;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf3fb;
+  --secondary-foreground: #0b2542;
+  --muted: #eef5fb;
+  --muted-foreground: #4c6883;
+  --accent: #e3f1fc;
+  --accent-foreground: #0b2542;
+  --destructive: #dc2626;
+  --border: rgba(12, 74, 110, 0.14);
+  --input: rgba(12, 74, 110, 0.2);
+  --ring: #1277a6;
+  --chart-1: #1277a6;
+  --chart-2: #1e50a0;
+  --chart-3: #075985;
+  --chart-4: #2d72c0;
+  --chart-5: #b45309;
+  --radius: 0.75rem;
+  --sidebar: #eef5fb;
+  --sidebar-foreground: #0b2542;
+  --sidebar-primary: #1277a6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dcecfb;
+  --sidebar-accent-foreground: #0b2542;
+  --sidebar-border: rgba(12, 74, 110, 0.14);
+  --sidebar-ring: #1277a6;
+}
+
+/* ── Dark theme — YTT Global navy palette (html.dark) ────────────────────── */
+html.dark {
+  color-scheme: dark;
+
+  --ytt-page: #070f1d;
+  --ytt-low: #0d1a2e;
+  --ytt-mid: #12213b;
+  --ytt-high: #1a3055;
+  --ytt-pill: #0f2444;
+  --ytt-text: #e0eaff;
+  --ytt-body: #8fbbe0;
+  --ytt-muted: #4a7fa8;
+  --ytt-sky: #89c3f5;
+  --ytt-accent: #32ade0;
+  --ytt-accent-strong: #1277a6;
+  --ytt-accent-ink: #03131f;
+  --ytt-accent-hover: #4bbbe8;
+  --ytt-blue: #73a8ff;
+  --ytt-indigo: #2c3a7a;
+  --ytt-blue-mid: #2d72c0;
+  --ytt-blue-dark: #1e50a0;
+  --ytt-line: rgba(50, 173, 224, 0.12);
+  --ytt-line-strong: rgba(50, 173, 224, 0.28);
+  --ytt-hairline: rgba(255, 255, 255, 0.07);
+
+  /* Decorative surfaces */
+  --ytt-grid-line: rgba(50, 173, 224, 0.055);
+  --ytt-glow-1: rgba(50, 173, 224, 0.16);
+  --ytt-glow-2: rgba(115, 168, 255, 0.1);
+  --ytt-hero-stop: rgba(7, 15, 29, 0);
+  --ytt-hero-glow: #1a3055;
+  --ytt-hero-base: #0d1a2e;
+  --ytt-dot: rgba(50, 173, 224, 0.09);
+  --ytt-card-shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.75);
+  --ytt-card-hover-shadow: 0 24px 60px -32px rgba(50, 173, 224, 0.35);
+  --ytt-selection-bg: rgba(50, 173, 224, 0.32);
+  --ytt-selection-fg: #f4f9ff;
+  --ytt-prose-stripe: rgba(13, 26, 46, 0.55);
+  --ytt-code-figure-border: rgba(50, 173, 224, 0.15);
+  --ytt-code-figure-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --ytt-scrollbar-thumb: rgba(50, 173, 224, 0.28);
+
+  /* React Flow */
+  --ytt-flow-bg: #070f1d;
+  --ytt-flow-dot: rgba(50, 173, 224, 0.18);
+  --ytt-flow-edge: rgba(50, 173, 224, 0.45);
+  --ytt-flow-control-bg: #12213b;
+  --ytt-flow-control-fg: #8fbbe0;
+  --ytt-flow-control-hover-bg: #1a3055;
+  --ytt-flow-control-hover-fg: #e0eaff;
+  --ytt-flow-control-border: rgba(50, 173, 224, 0.12);
+  --ytt-flow-control-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+  --ytt-flow-attribution: #4a7fa8;
+
+  /* Charts */
+  --ytt-chart-grid: rgba(50, 173, 224, 0.12);
+  --ytt-chart-axis: #8fbbe0;
+  --ytt-chart-axis-muted: #4a7fa8;
+  --ytt-chart-cursor: rgba(50, 173, 224, 0.06);
+
+  /* shadcn/ui semantic tokens */
+  --background: #070f1d;
+  --foreground: #e0eaff;
+  --card: #12213b;
+  --card-foreground: #e0eaff;
+  --popover: #12213b;
+  --popover-foreground: #e0eaff;
+  --primary: #32ade0;
+  --primary-foreground: #03131f;
+  --secondary: #1a3055;
+  --secondary-foreground: #e0eaff;
+  --muted: #0f2444;
+  --muted-foreground: #8fbbe0;
+  --accent: #1a3055;
+  --accent-foreground: #e0eaff;
+  --destructive: #f87171;
+  --border: rgba(50, 173, 224, 0.12);
+  --input: rgba(50, 173, 224, 0.2);
+  --ring: #32ade0;
+  --chart-1: #32ade0;
+  --chart-2: #73a8ff;
+  --chart-3: #89c3f5;
+  --chart-4: #2d72c0;
+  --chart-5: #fbbf24;
+  --sidebar: #0a1526;
+  --sidebar-foreground: #e0eaff;
+  --sidebar-primary: #32ade0;
+  --sidebar-primary-foreground: #03131f;
+  --sidebar-accent: #1a3055;
+  --sidebar-accent-foreground: #e0eaff;
+  --sidebar-border: rgba(50, 173, 224, 0.12);
+  --sidebar-ring: #32ade0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--ytt-selection-bg);
+    color: var(--ytt-selection-fg);
+  }
+
+  :focus-visible {
+    outline-color: var(--ytt-accent);
+  }
+}
+
+/* ── YTT-style surfaces & decorative backgrounds ─────────────────────────── */
+
+.hero-gradient-container {
+  background:
+    radial-gradient(142.68% 142.68% at 50% -8.6%, var(--ytt-hero-stop) 34%, var(--ytt-hero-stop) 43%, var(--ytt-hero-glow) 100%),
+    var(--ytt-hero-base);
+}
+
+.hero-dots-overlay {
+  background-image: radial-gradient(circle, var(--ytt-dot) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.bg-ytt-grid {
+  background-image:
+    linear-gradient(var(--ytt-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ytt-grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-ytt-glow {
+  background:
+    radial-gradient(60% 55% at 50% 0%, var(--ytt-glow-1), transparent 70%),
+    radial-gradient(40% 40% at 90% 20%, var(--ytt-glow-2), transparent 70%);
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6;
+}
+
+.ytt-card {
+  @apply rounded-xl border border-ytt-line bg-ytt-mid;
+  box-shadow: var(--ytt-card-shadow);
+}
+
+.ytt-card-interactive {
+  @apply transition-all duration-300 hover:border-ytt-line-strong;
+}
+.ytt-card-interactive:hover {
+  box-shadow: var(--ytt-card-hover-shadow);
+}
+
+/* Thin scrollbars that do not steal attention */
+.scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ytt-scrollbar-thumb) transparent;
+}
+.scrollbar-slim::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb {
+  background: var(--ytt-scrollbar-thumb);
+  border-radius: 999px;
+}
+.scrollbar-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(900%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* ── MDX / lesson prose ──────────────────────────────────────────────────── */
+
+.prose-forensic {
+  color: var(--ytt-body);
+  font-size: 1.0625rem;
+  line-height: 1.82;
+}
+
+.prose-forensic > * + * {
+  margin-top: 1.15rem;
+}
+
+.prose-forensic h2 {
+  margin-top: 2.75rem;
+  color: var(--ytt-text);
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  scroll-margin-top: 6rem;
+}
+
+.prose-forensic h2:first-child {
+  margin-top: 0;
+}
+
+.prose-forensic h3 {
+  margin-top: 2rem;
+  color: var(--ytt-text);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  scroll-margin-top: 6rem;
+}
+
+.prose-forensic p {
+  color: var(--ytt-body);
+}
+
+.prose-forensic strong {
+  color: var(--ytt-text);
+  font-weight: 650;
+}
+
+.prose-forensic em {
+  color: var(--ytt-text);
+}
+
+.prose-forensic a {
+  color: var(--ytt-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ytt-accent) 50%, transparent);
+  text-underline-offset: 4px;
+  transition: color 150ms ease;
+}
+
+.prose-forensic a:hover {
+  color: var(--ytt-sky);
+}
+
+.prose-forensic ul,
+.prose-forensic ol {
+  padding-left: 1.35rem;
+}
+
+.prose-forensic ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose-forensic ul > li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.prose-forensic ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.72em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 2px;
+  background: var(--ytt-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ytt-accent) 14%, transparent);
+}
+
+.prose-forensic ol {
+  list-style: decimal;
+}
+
+.prose-forensic ol > li::marker {
+  color: var(--ytt-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-forensic li {
+  padding-left: 0.25rem;
+  color: var(--ytt-body);
+}
+
+.prose-forensic li + li {
+  margin-top: 0.45rem;
+}
+
+.prose-forensic li > p {
+  margin-top: 0.35rem;
+}
+
+.prose-forensic blockquote {
+  margin-block: 1.75rem;
+  border-left: 3px solid var(--ytt-accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--ytt-pill);
+  padding: 1rem 1.25rem;
+  color: var(--ytt-body);
+  font-style: normal;
+}
+
+.prose-forensic blockquote p {
+  color: var(--ytt-body);
+  margin: 0;
+}
+
+.prose-forensic hr {
+  border: 0;
+  border-top: 1px solid var(--ytt-line);
+  margin-block: 2.5rem;
+}
+
+.prose-forensic table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--ytt-line);
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.prose-forensic thead {
+  background: var(--ytt-pill);
+}
+
+.prose-forensic th {
+  padding: 0.7rem 0.95rem;
+  text-align: left;
+  color: var(--ytt-text);
+  font-weight: 650;
+  border-bottom: 1px solid var(--ytt-line);
+}
+
+.prose-forensic td {
+  padding: 0.7rem 0.95rem;
+  color: var(--ytt-body);
+  border-bottom: 1px solid var(--ytt-line);
+  vertical-align: top;
+}
+
+.prose-forensic tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose-forensic tbody tr:nth-child(even) td {
+  background: var(--ytt-prose-stripe);
+}
+
+.prose-forensic :not(pre) > code {
+  border: 1px solid var(--ytt-line);
+  border-radius: 6px;
+  background: var(--ytt-pill);
+  padding: 0.12rem 0.38rem;
+  color: var(--ytt-sky);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 500;
+}
+
+/* Fenced code blocks are evidence exhibits: always dark, Shiki github-dark. */
+.prose-forensic figure[data-rehype-pretty-code-figure] {
+  margin-block: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--ytt-code-figure-border);
+  border-radius: 12px;
+  background: #050d1a;
+  box-shadow: var(--ytt-code-figure-shadow);
+}
+
+.prose-forensic figure[data-rehype-pretty-code-figure] figcaption {
+  border-bottom: 1px solid rgba(50, 173, 224, 0.12);
+  background: rgba(15, 36, 68, 0.55);
+  padding: 0.55rem 1rem;
+  color: #8fbbe0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prose-forensic figure[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+  overflow-x: auto;
+  background: transparent !important;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.75;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(50, 173, 224, 0.3) transparent;
+}
+
+.prose-forensic figure[data-rehype-pretty-code-figure] code {
+  display: grid;
+  min-width: 100%;
+  width: max-content;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  counter-reset: line;
+}
+
+.prose-forensic figure[data-rehype-pretty-code-figure] [data-line] {
+  border-left: 2px solid transparent;
+  padding: 0 1.15rem;
+}
+
+.prose-forensic figure[data-rehype-pretty-code-figure] [data-highlighted-line] {
+  border-left-color: #32ade0;
+  background: rgba(50, 173, 224, 0.1);
+}
+
+.prose-forensic figure[data-rehype-pretty-code-figure] [data-highlighted-chars] {
+  border-radius: 4px;
+  background: rgba(50, 173, 224, 0.18);
+  padding: 0.1rem 0.25rem;
+}
+
+/* Inline terminal styling used by Shiki-highlighted hero snippets. */
+.hero-terminal pre {
+  margin: 0;
+  overflow-x: auto;
+  background: transparent !important;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.75;
+  scrollbar-width: none;
+}
+.hero-terminal pre::-webkit-scrollbar {
+  display: none;
+}
+.hero-terminal code {
+  background: transparent;
+  font-family: inherit;
+}
+
+/* ── React Flow theme overrides ──────────────────────────────────────────── */
+
+.react-flow {
+  --xy-background-color: var(--ytt-flow-bg);
+  --xy-edge-stroke-default: var(--ytt-flow-edge);
+  --xy-edge-stroke-selected-default: var(--ytt-accent);
+  --xy-controls-button-background-color-default: var(--ytt-flow-control-bg);
+  --xy-controls-button-color-default: var(--ytt-flow-control-fg);
+}
+
+.react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--ytt-flow-control-border);
+  border-radius: 10px;
+  box-shadow: var(--ytt-flow-control-shadow);
+}
+
+.react-flow__controls-button {
+  width: 28px;
+  height: 28px;
+  border-bottom: 1px solid var(--ytt-flow-control-border);
+  background: var(--ytt-flow-control-bg);
+  color: var(--ytt-flow-control-fg);
+  fill: var(--ytt-flow-control-fg);
+}
+
+.react-flow__controls-button:hover {
+  background: var(--ytt-flow-control-hover-bg);
+  color: var(--ytt-flow-control-hover-fg);
+  fill: var(--ytt-flow-control-hover-fg);
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+  color: var(--ytt-flow-attribution);
+  font-size: 9px;
+}
+
+.react-flow__attribution a {
+  color: var(--ytt-flow-attribution);
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+/* ── Accessibility: honor reduced motion ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence filesystem tree</title>
+  <desc id="desc">A read-only filesystem tree for evidence-usb-01.img showing Documents, Users and deleted files finance_export.csv and setup.exe.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1A2E"/>
+      <stop offset="1" stop-color="#070F1D"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; }
+      .sans { font-family: "Rethink Sans", "Inter", system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="620" rx="26" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="999" height="619" rx="25.5" fill="none" stroke="#32ADE0" stroke-opacity="0.16"/>
+
+  <text x="44" y="50" class="mono" font-size="11" letter-spacing="2.2" fill="#32ADE0">INTERACTIVE WORKSPACE · READ-ONLY IMAGE</text>
+  <text x="44" y="86" class="sans" font-size="26" font-weight="700" fill="#E0EAFF">Filesystem tree — evidence-usb-01.img</text>
+
+  <!-- Connectors -->
+  <g stroke="#32ADE0" stroke-opacity="0.22" stroke-width="1.5" fill="none">
+    <path d="M96 150 V540"/>
+    <path d="M96 188 H132 M96 256 H132 M96 324 H132 M96 392 H132"/>
+    <path d="M300 222 V510"/>
+    <path d="M300 262 H336 M300 310 H336 M300 358 H336 M300 406 H336 M300 454 H336"/>
+    <path d="M520 290 V470"/>
+    <path d="M520 330 H556 M520 378 H556 M520 426 H556"/>
+  </g>
+
+  <!-- Root -->
+  <g transform="translate(44 138)">
+    <rect width="330" height="38" rx="10" fill="#1A3055" stroke="#32ADE0" stroke-opacity="0.35"/>
+    <rect x="12" y="11" width="16" height="16" rx="4" fill="#32ADE0" fill-opacity="0.2"/>
+    <text x="40" y="24" class="mono" font-size="12.5" font-weight="600" fill="#E0EAFF">evidence-usb-01.img</text>
+    <text x="258" y="24" class="mono" font-size="10" fill="#4A7FA8">FAT32</text>
+  </g>
+
+  <!-- DCIM -->
+  <g transform="translate(132 170)">
+    <text x="0" y="18" class="mono" font-size="12.5" fill="#89C3F5">▸  DCIM</text>
+  </g>
+
+  <!-- Documents -->
+  <g transform="translate(132 238)">
+    <text x="0" y="18" class="mono" font-size="12.5" fill="#E0EAFF">▾  Documents</text>
+
+    <g transform="translate(36 34)">
+      <text x="0" y="16" class="mono" font-size="12" fill="#8FBBE0">Q3-forecast.xlsx</text>
+      <text x="200" y="16" class="mono" font-size="10" fill="#4A7FA8">48 KB</text>
+    </g>
+    <g transform="translate(36 58)">
+      <text x="0" y="16" class="mono" font-size="12" fill="#8FBBE0">board-notes.docx</text>
+      <text x="200" y="16" class="mono" font-size="10" fill="#4A7FA8">31 KB</text>
+    </g>
+    <g transform="translate(36 82)">
+      <rect x="-10" y="2" width="420" height="32" rx="9" fill="#2A0F17" stroke="#F87171" stroke-opacity="0.4"/>
+      <text x="0" y="23" class="mono" font-size="12" font-weight="600" fill="#FDA4AF">finance_export.csv</text>
+      <rect x="196" y="9" width="66" height="18" rx="9" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-opacity="0.4"/>
+      <text x="229" y="22" text-anchor="middle" class="mono" font-size="9" fill="#FDA4AF">deleted</text>
+      <text x="286" y="22" class="mono" font-size="10" fill="#8FBBE0">184 KB</text>
+    </g>
+    <g transform="translate(36 130)">
+      <text x="0" y="16" class="mono" font-size="12" fill="#8FBBE0">~$Q3-forecast.xlsx</text>
+    </g>
+  </g>
+
+  <!-- Users -->
+  <g transform="translate(132 306)">
+    <text x="0" y="18" class="mono" font-size="12.5" fill="#E0EAFF">▾  Users</text>
+  </g>
+
+  <!-- $RECYCLE.BIN -->
+  <g transform="translate(132 374)">
+    <text x="0" y="18" class="mono" font-size="12.5" fill="#89C3F5">▸  $RECYCLE.BIN</text>
+  </g>
+
+  <!-- System Volume Information -->
+  <g transform="translate(132 442)">
+    <text x="0" y="18" class="mono" font-size="12.5" fill="#89C3F5">▸  System Volume Information</text>
+  </g>
+
+  <!-- Deleted detail card -->
+  <g transform="translate(620 150)">
+    <rect width="336" height="400" rx="20" fill="#12213B" stroke="#F87171" stroke-opacity="0.35"/>
+    <rect x="22" y="22" width="128" height="24" rx="12" fill="#2A0F17" stroke="#F87171" stroke-opacity="0.45"/>
+    <text x="86" y="38" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#FDA4AF">DELETED · RECOVERABLE</text>
+    <text x="22" y="82" class="sans" font-size="22" font-weight="700" fill="#E0EAFF">finance_export.csv</text>
+    <text x="22" y="106" class="mono" font-size="10.5" fill="#4A7FA8">/Documents/finance_export.csv</text>
+
+    <g transform="translate(22 132)">
+      <rect width="140" height="58" rx="10" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.15"/>
+      <text x="12" y="20" class="mono" font-size="8.5" letter-spacing="1.2" fill="#4A7FA8">SIZE</text>
+      <text x="12" y="42" class="mono" font-size="12" fill="#E0EAFF">184 KB</text>
+    </g>
+    <g transform="translate(174 132)">
+      <rect width="140" height="58" rx="10" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.15"/>
+      <text x="12" y="20" class="mono" font-size="8.5" letter-spacing="1.2" fill="#4A7FA8">DELETED (UTC)</text>
+      <text x="12" y="42" class="mono" font-size="10.5" fill="#E0EAFF">2026-02-18 22:13</text>
+    </g>
+
+    <text x="22" y="228" class="sans" font-size="13" font-weight="600" fill="#89C3F5">Examiner notes</text>
+    <text x="22" y="254" class="sans" font-size="13" fill="#8FBBE0">Recovered from unallocated space by</text>
+    <text x="22" y="274" class="sans" font-size="13" fill="#8FBBE0">$MFT record 4821. Header row plus</text>
+    <text x="22" y="294" class="sans" font-size="13" fill="#8FBBE0">4,821 transaction records.</text>
+    <text x="22" y="326" class="sans" font-size="13" fill="#8FBBE0">Deletion timestamp matches the 22:13</text>
+    <text x="22" y="346" class="sans" font-size="13" fill="#8FBBE0">UTC alert to the minute.</text>
+
+    <line x1="22" y1="368" x2="314" y2="368" stroke="#32ADE0" stroke-opacity="0.14"/>
+    <text x="22" y="386" class="mono" font-size="9.5" fill="#4A7FA8">Every action happens on the copy.</text>
+  </g>
+</svg>

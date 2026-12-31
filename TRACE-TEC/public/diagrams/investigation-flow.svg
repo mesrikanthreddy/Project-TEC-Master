@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Disk investigation workflow</title>
+  <desc id="desc">Six connected stages of the disk forensics workflow: Acquire Image, Verify Hash, Mount Filesystem, Carve Files, Timeline Analysis, Report.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1A2E"/>
+      <stop offset="1" stop-color="#070F1D"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#32ADE0" fill-opacity="0.08"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L11 6 L1 11 z" fill="#73A8FF"/>
+    </marker>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; }
+      .sans { font-family: "Rethink Sans", "Inter", system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="520" rx="26" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="1199" height="519" rx="25.5" fill="none" stroke="#32ADE0" stroke-opacity="0.16"/>
+
+  <text x="48" y="54" class="mono" font-size="11" letter-spacing="2.2" fill="#73A8FF">DISCIPLINE · DISK FORENSICS</text>
+  <text x="48" y="90" class="sans" font-size="28" font-weight="700" fill="#E0EAFF">From seized drive to defensible report</text>
+  <text x="48" y="118" class="sans" font-size="14" fill="#8FBBE0">Each stage produces evidence the next stage depends on.</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(48 176)">
+    <rect width="162" height="110" rx="16" fill="#12213B" stroke="#73A8FF" stroke-opacity="0.6"/>
+    <text x="16" y="28" class="mono" font-size="10" font-weight="600" fill="#73A8FF">01</text>
+    <circle cx="144" cy="24" r="4" fill="#73A8FF"/>
+    <text x="16" y="62" class="sans" font-size="14.5" font-weight="600" fill="#E0EAFF">Acquire Image</text>
+    <text x="16" y="84" class="mono" font-size="9.5" fill="#89C3F5">bit-stream copy</text>
+    <text x="16" y="98" class="mono" font-size="9.5" fill="#4A7FA8">through blocker</text>
+  </g>
+  <path d="M214 231 H244" stroke="#73A8FF" stroke-width="2" stroke-opacity="0.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(250 176)">
+    <rect width="162" height="110" rx="16" fill="#12213B" stroke="#73A8FF" stroke-opacity="0.6"/>
+    <text x="16" y="28" class="mono" font-size="10" font-weight="600" fill="#73A8FF">02</text>
+    <circle cx="144" cy="24" r="4" fill="#73A8FF"/>
+    <text x="16" y="62" class="sans" font-size="14.5" font-weight="600" fill="#E0EAFF">Verify Hash</text>
+    <text x="16" y="84" class="mono" font-size="9.5" fill="#89C3F5">SHA-256 source</text>
+    <text x="16" y="98" class="mono" font-size="9.5" fill="#4A7FA8">vs image digest</text>
+  </g>
+  <path d="M416 231 H446" stroke="#73A8FF" stroke-width="2" stroke-opacity="0.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(452 176)">
+    <rect width="162" height="110" rx="16" fill="#12213B" stroke="#73A8FF" stroke-opacity="0.6"/>
+    <text x="16" y="28" class="mono" font-size="10" font-weight="600" fill="#73A8FF">03</text>
+    <circle cx="144" cy="24" r="4" fill="#73A8FF"/>
+    <text x="16" y="62" class="sans" font-size="14.5" font-weight="600" fill="#E0EAFF">Mount Filesystem</text>
+    <text x="16" y="84" class="mono" font-size="9.5" fill="#89C3F5">read-only loop</text>
+    <text x="16" y="98" class="mono" font-size="9.5" fill="#4A7FA8">MBR · GPT · NTFS</text>
+  </g>
+  <path d="M618 231 H648" stroke="#73A8FF" stroke-width="2" stroke-opacity="0.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(654 176)">
+    <rect width="162" height="110" rx="16" fill="#12213B" stroke="#73A8FF" stroke-opacity="0.6"/>
+    <text x="16" y="28" class="mono" font-size="10" font-weight="600" fill="#73A8FF">04</text>
+    <circle cx="144" cy="24" r="4" fill="#73A8FF"/>
+    <text x="16" y="62" class="sans" font-size="14.5" font-weight="600" fill="#E0EAFF">Carve Files</text>
+    <text x="16" y="84" class="mono" font-size="9.5" fill="#89C3F5">deleted records</text>
+    <text x="16" y="98" class="mono" font-size="9.5" fill="#4A7FA8">magic signatures</text>
+  </g>
+  <path d="M820 231 H850" stroke="#73A8FF" stroke-width="2" stroke-opacity="0.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5 -->
+  <g transform="translate(856 176)">
+    <rect width="162" height="110" rx="16" fill="#12213B" stroke="#73A8FF" stroke-opacity="0.6"/>
+    <text x="16" y="28" class="mono" font-size="10" font-weight="600" fill="#73A8FF">05</text>
+    <circle cx="144" cy="24" r="4" fill="#73A8FF"/>
+    <text x="16" y="62" class="sans" font-size="14.5" font-weight="600" fill="#E0EAFF">Timeline Analysis</text>
+    <text x="16" y="84" class="mono" font-size="9.5" fill="#89C3F5">UTC-normalised</text>
+    <text x="16" y="98" class="mono" font-size="9.5" fill="#4A7FA8">correlated events</text>
+  </g>
+  <path d="M1022 231 H1052" stroke="#73A8FF" stroke-width="2" stroke-opacity="0.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 6 : wrap to second row visually is hard; place last at right edge scaled narrow -->
+  <g transform="translate(1054 176)">
+    <rect width="98" height="110" rx="16" fill="#12213B" stroke="#73A8FF" stroke-opacity="0.6"/>
+    <text x="14" y="28" class="mono" font-size="10" font-weight="600" fill="#73A8FF">06</text>
+    <circle cx="82" cy="24" r="4" fill="#73A8FF"/>
+    <text x="14" y="62" class="sans" font-size="14" font-weight="600" fill="#E0EAFF">Report</text>
+    <text x="14" y="84" class="mono" font-size="9" fill="#89C3F5">findings +</text>
+    <text x="14" y="98" class="mono" font-size="9" fill="#4A7FA8">exhibits</text>
+  </g>
+
+  <!-- Legend band -->
+  <g transform="translate(48 340)">
+    <rect width="1104" height="128" rx="18" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.14"/>
+    <text x="28" y="38" class="mono" font-size="10" letter-spacing="1.8" fill="#4A7FA8">DISCIPLINE COLOUR KEY</text>
+    <g transform="translate(28 58)">
+      <circle cx="8" cy="8" r="5" fill="#73A8FF"/>
+      <text x="24" y="13" class="sans" font-size="13" fill="#E0EAFF">Disk</text>
+      <text x="24" y="34" class="mono" font-size="10" fill="#4A7FA8">#73A8FF</text>
+    </g>
+    <g transform="translate(214 58)">
+      <circle cx="8" cy="8" r="5" fill="#A78BFA"/>
+      <text x="24" y="13" class="sans" font-size="13" fill="#E0EAFF">Memory</text>
+      <text x="24" y="34" class="mono" font-size="10" fill="#4A7FA8">#A78BFA</text>
+    </g>
+    <g transform="translate(400 58)">
+      <circle cx="8" cy="8" r="5" fill="#34D399"/>
+      <text x="24" y="13" class="sans" font-size="13" fill="#E0EAFF">Network</text>
+      <text x="24" y="34" class="mono" font-size="10" fill="#4A7FA8">#34D399</text>
+    </g>
+    <g transform="translate(586 58)">
+      <circle cx="8" cy="8" r="5" fill="#F87171"/>
+      <text x="24" y="13" class="sans" font-size="13" fill="#E0EAFF">Malware</text>
+      <text x="24" y="34" class="mono" font-size="10" fill="#4A7FA8">#F87171</text>
+    </g>
+    <text x="800" y="72" class="mono" font-size="10" fill="#4A7FA8">Interactive version: landing page &amp; Module 01 lab</text>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">Memory map — explorer.exe PID 4820</title>
+  <desc id="desc">A proportional map of user-space memory regions from 0x00000000 to 0x04000000, highlighting a suspicious private RWX region at 0x01C00000 to 0x02400000.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1A2E"/>
+      <stop offset="1" stop-color="#070F1D"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; }
+      .sans { font-family: "Rethink Sans", "Inter", system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="560" rx="26" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="1099" height="559" rx="25.5" fill="none" stroke="#32ADE0" stroke-opacity="0.16"/>
+
+  <text x="46" y="48" class="mono" font-size="11" letter-spacing="2.2" fill="#32ADE0">INTERACTIVE MEMORY MAP</text>
+  <text x="46" y="84" class="sans" font-size="26" font-weight="700" fill="#E0EAFF">explorer.exe — PID 4820</text>
+  <text x="46" y="108" class="sans" font-size="13.5" fill="#8FBBE0">User-space regions 0x00000000 – 0x04000000 (64 MB). Segment widths are proportional to real byte spans.</text>
+
+  <!-- Memory bar: 64 MB total across 1008px => 15.75px per MB -->
+  <!-- regions MB: 1, 9, 8, 10, 8, 12, 16 = 64 -->
+  <g transform="translate(46 150)">
+    <!-- Null 1MB -->
+    <rect x="0" y="0" width="16" height="74" rx="6" fill="#64748B" fill-opacity="0.24" stroke="#64748B" stroke-opacity="0.5"/>
+    <!-- explorer 9MB -->
+    <rect x="16" y="0" width="142" height="74" fill="#73A8FF" fill-opacity="0.26" stroke="#73A8FF" stroke-opacity="0.55"/>
+    <text x="87" y="42" text-anchor="middle" class="mono" font-size="10" fill="#A9C9FF">explorer.exe</text>
+    <!-- heap 8MB -->
+    <rect x="158" y="0" width="126" height="74" fill="#32ADE0" fill-opacity="0.24" stroke="#32ADE0" stroke-opacity="0.55"/>
+    <text x="221" y="42" text-anchor="middle" class="mono" font-size="10" fill="#7AD3F2">Heap</text>
+    <!-- kernel32 10MB -->
+    <rect x="284" y="0" width="157" height="74" fill="#89C3F5" fill-opacity="0.24" stroke="#89C3F5" stroke-opacity="0.55"/>
+    <text x="362" y="42" text-anchor="middle" class="mono" font-size="10" fill="#BFE0FF">kernel32.dll</text>
+    <!-- RWX 8MB -->
+    <rect x="441" y="-4" width="126" height="82" rx="4" fill="#F87171" fill-opacity="0.38" stroke="#F87171" stroke-width="2.5"/>
+    <text x="504" y="33" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#FFE1E4">RWX</text>
+    <text x="504" y="50" text-anchor="middle" class="mono" font-size="9" fill="#FFD0D5">private · no file</text>
+    <!-- Stacks 12MB -->
+    <rect x="567" y="0" width="189" height="74" fill="#34D399" fill-opacity="0.24" stroke="#34D399" stroke-opacity="0.55"/>
+    <text x="661" y="42" text-anchor="middle" class="mono" font-size="10" fill="#8BEBC6">Stacks</text>
+    <!-- Free 16MB -->
+    <rect x="756" y="0" width="252" height="74" rx="6" fill="#475569" fill-opacity="0.24" stroke="#475569" stroke-opacity="0.6"/>
+    <text x="882" y="42" text-anchor="middle" class="mono" font-size="10" fill="#A7B4C8">Free / unallocated</text>
+  </g>
+
+  <!-- Axis ticks -->
+  <g class="mono" font-size="10" fill="#4A7FA8">
+    <text x="46" y="252">0x00000000</text>
+    <text x="298" y="252">0x01000000</text>
+    <text x="550" y="252">0x02000000</text>
+    <text x="803" y="252">0x03000000</text>
+    <text x="1024" y="252">0x04000000</text>
+  </g>
+
+  <!-- Callout pointer -->
+  <path d="M550 238 V286" stroke="#F87171" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Detail card -->
+  <g transform="translate(46 296)">
+    <rect width="1008" height="212" rx="20" fill="#12213B" stroke="#F87171" stroke-opacity="0.35"/>
+    <rect x="26" y="24" width="128" height="24" rx="12" fill="#2A0F17" stroke="#F87171" stroke-opacity="0.5"/>
+    <text x="90" y="40" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#FDA4AF">SUSPICIOUS RWX</text>
+    <text x="26" y="82" class="sans" font-size="20" font-weight="700" fill="#E0EAFF">Private RWX — suspicious</text>
+    <text x="26" y="104" class="mono" font-size="10.5" fill="#8FBBE0">Private memory (no file backing) · allocated by explorer.exe at 02:11 UTC</text>
+
+    <g transform="translate(26 126)">
+      <rect width="150" height="58" rx="10" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.15"/>
+      <text x="12" y="20" class="mono" font-size="8.5" letter-spacing="1.2" fill="#4A7FA8">ADDRESS RANGE</text>
+      <text x="12" y="42" class="mono" font-size="10" fill="#E0EAFF">0x01C00000 – 0x02400000</text>
+    </g>
+    <g transform="translate(188 126)">
+      <rect width="104" height="58" rx="10" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.15"/>
+      <text x="12" y="20" class="mono" font-size="8.5" letter-spacing="1.2" fill="#4A7FA8">SIZE</text>
+      <text x="12" y="42" class="mono" font-size="12" fill="#E0EAFF">8 MB</text>
+    </g>
+    <g transform="translate(304 126)">
+      <rect width="104" height="58" rx="10" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.15"/>
+      <text x="12" y="20" class="mono" font-size="8.5" letter-spacing="1.2" fill="#4A7FA8">PROTECTION</text>
+      <text x="12" y="42" class="mono" font-size="12" font-weight="600" fill="#F87171">RWX</text>
+    </g>
+    <g transform="translate(420 126)">
+      <rect width="170" height="58" rx="10" fill="#0D1A2E" stroke="#32ADE0" stroke-opacity="0.15"/>
+      <text x="12" y="20" class="mono" font-size="8.5" letter-spacing="1.2" fill="#4A7FA8">FILE BACKING</text>
+      <text x="12" y="42" class="mono" font-size="12" fill="#E0EAFF">None</text>
+    </g>
+
+    <rect x="620" y="24" width="362" height="160" rx="14" fill="#2A0F17" stroke="#F87171" stroke-opacity="0.3"/>
+    <text x="642" y="52" class="sans" font-size="13" font-weight="600" fill="#FDA4AF">Why it matters</text>
+    <text x="642" y="78" class="sans" font-size="12.5" fill="#FFD9DD">Classic shellcode staging. The region</text>
+    <text x="642" y="98" class="sans" font-size="12.5" fill="#FFD9DD">was allocated by explorer.exe (PID 4820)</text>
+    <text x="642" y="118" class="sans" font-size="12.5" fill="#FFD9DD">seconds before it opened an external</text>
+    <text x="642" y="138" class="sans" font-size="12.5" fill="#FFD9DD">connection. Dump these pages with</text>
+    <text x="642" y="158" class="sans" font-size="12.5" fill="#FFD9DD">windows.malfind and disassemble them.</text>
+  </g>
+</svg>
