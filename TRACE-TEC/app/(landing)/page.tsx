@@ -28,8 +28,6 @@ import { ModuleGrid } from "@/components/modules/ModuleGrid";
 import { getAllModules } from "@/lib/course/data";
 import { highlightCode } from "@/lib/shiki";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: { absolute: "Trace TEC — Visual Digital Forensics Course" },
   description:

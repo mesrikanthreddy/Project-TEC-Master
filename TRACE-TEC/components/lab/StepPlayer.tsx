@@ -29,10 +29,11 @@ import { TerminalSim } from "@/components/lab/TerminalSim";
 import { useProgressStore } from "@/lib/store/progress-store";
 import type {
   LabAnswers,
+  LabResult,
   LabStep,
-  LabSubmitResponse,
   StepType,
 } from "@/lib/types";
+import { isLabPassed, scoreLabAnswers } from "@/lib/labs";
 import { cn } from "@/lib/utils";
 
 const InvestigationFlow = dynamic(
@@ -88,11 +89,9 @@ const STEP_TYPE_META: Record<
   diagram: { label: "Explore workflow", Icon: Route, tint: "text-ytt-accent" },
 };
 
-const PRODUCT_NAME = "Trace TEC";
-
 export interface StepPlayerProps {
   steps: LabStep[];
-  /** Lab id or slug used for submissions and completion. */
+  /** Lab id or slug used for local grading and completion. */
   labId?: string;
   moduleId?: string;
   /** Optional URL of the raw evidence artifact, offered for download. */
@@ -100,7 +99,7 @@ export interface StepPlayerProps {
 }
 
 interface ResultPanelProps {
-  result: LabSubmitResponse;
+  result: LabResult;
   steps: LabStep[];
   moduleId: string;
   onRetry: () => void;
@@ -267,9 +266,8 @@ function ResultPanel({
 /**
  * Guided lab player. Presents one step at a time (fade/slide between steps),
  * routes commands to TerminalSim, checkpoints to Checkpoint and diagrams to
- * the matching visual component. Completion is persisted locally through the
- * Zustand store and submitted to `/api/labs/[labId]/submit` plus
- * `/api/progress` when the lab is finished.
+ * the matching visual component. Checkpoints are graded in this browser and
+ * completion is stored only in the local Zustand progress store.
  */
 export function StepPlayer({
   steps,
@@ -287,8 +285,7 @@ export function StepPlayer({
     Record<string, boolean>
   >({});
   const [answers, setAnswers] = useState<LabAnswers>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState<LabSubmitResponse | null>(null);
+  const [result, setResult] = useState<LabResult | null>(null);
 
   const addSubmission = useProgressStore((state) => state.addSubmission);
   const completeLab = useProgressStore((state) => state.completeLab);
@@ -358,74 +355,38 @@ export function StepPlayer({
   }
 
   function handleBack() {
-    if (safeIndex === 0 || submitting) return;
+    if (safeIndex === 0) return;
     setDirection(-1);
     setCurrentIndex(safeIndex - 1);
   }
 
-  async function handleSubmit() {
-    if (submitting) return;
-    setSubmitting(true);
+  function handleSubmit() {
+    const score = scoreLabAnswers(steps, answers);
+    const data: LabResult = {
+      ...score,
+      passed: isLabPassed(score.score),
+    };
+    setResult(data);
+    addSubmission({
+      labId,
+      score: data.score,
+      createdAt: new Date().toISOString(),
+    });
 
-    try {
-      const response = await fetch(
-        `/api/labs/${encodeURIComponent(labId)}/submit`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ answers }),
-        },
-      );
-
-      if (!response.ok) {
-        let message = "The lab could not be submitted. Please try again.";
-        try {
-          const errorBody: unknown = await response.json();
-          if (
-            errorBody &&
-            typeof errorBody === "object" &&
-            "error" in errorBody &&
-            typeof errorBody.error === "string"
-          ) {
-            message = errorBody.error;
-          }
-        } catch {
-          // Keep the generic error message when the body is not JSON.
-        }
-        toast.error(message);
-        return;
-      }
-
-      const data = (await response.json()) as LabSubmitResponse;
-      setResult(data);
-      addSubmission({
-        id: data.submissionId ?? undefined,
-        labId,
-        score: data.score,
-        createdAt: new Date().toISOString(),
+    if (data.passed) {
+      completeLab(labId);
+      toast.success("Lab complete — saved in this browser", {
+        description: `Trace TEC recorded ${data.score}% · ${data.correct}/${data.total} checkpoints correct. This result is not a verified assessment.`,
       });
-
-      if (data.passed) {
-        completeLab(labId);
-        toast.success("Lab complete — saved in this browser", {
-          description: `${PRODUCT_NAME} recorded ${data.score}% · ${data.correct}/${data.total} checkpoints correct. This result is not a verified assessment.`,
-        });
-      } else {
-        toast.warning("Not quite — review the checkpoints and try again.");
-      }
-    } catch {
-      toast.error(
-        "Network error while submitting the lab. Check your connection and try again.",
-      );
-    } finally {
-      setSubmitting(false);
+    } else {
+      toast.warning("Not quite — review the checkpoints and try again.");
     }
   }
 
   function handleNext() {
-    if (!stepComplete || submitting) return;
+    if (!stepComplete) return;
     if (isLastStep) {
-      void handleSubmit();
+      handleSubmit();
       return;
     }
     setDirection(1);
@@ -434,7 +395,6 @@ export function StepPlayer({
 
   function resetLab(clearAnswers: boolean) {
     setResult(null);
-    setSubmitting(false);
     setDirection(-1);
     setCurrentIndex(0);
     if (clearAnswers) {
@@ -670,7 +630,7 @@ export function StepPlayer({
                 <button
                   type="button"
                   onClick={handleBack}
-                  disabled={safeIndex === 0 || submitting}
+                  disabled={safeIndex === 0}
                   className="inline-flex h-11 items-center gap-2 rounded-xl border border-ytt-line bg-ytt-low px-4 text-sm font-medium text-ytt-body transition-colors hover:border-ytt-line-strong hover:text-ytt-text focus-visible:ring-2 focus-visible:ring-ytt-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" />
@@ -681,23 +641,15 @@ export function StepPlayer({
                   <button
                     type="button"
                     onClick={handleNext}
-                    disabled={!stepComplete || submitting}
+                    disabled={!stepComplete}
                     className={cn(
                       "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-all focus-visible:ring-2 focus-visible:ring-ytt-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ytt-mid focus-visible:outline-none",
-                      stepComplete && !submitting
+                      stepComplete
                         ? "bg-ytt-accent text-ytt-accent-ink shadow-[0_14px_34px_-16px_rgba(50,173,224,0.9)] hover:bg-ytt-accent-hover"
                         : "cursor-not-allowed bg-ytt-high text-ytt-muted",
                     )}
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2
-                          className="size-4 animate-spin"
-                          aria-hidden="true"
-                        />
-                        Submitting…
-                      </>
-                    ) : isLastStep ? (
+                    {isLastStep ? (
                       <>
                         <Trophy className="size-4" aria-hidden="true" />
                         Submit lab

@@ -11,14 +11,24 @@ import {
 } from "lucide-react";
 import { StepPlayer } from "@/components/lab/StepPlayer";
 import { ModuleSidebar } from "@/components/layout/ModuleSidebar";
-import { getLab, getModuleByIdOrSlug } from "@/lib/course/data";
+import { getAllModules, getLab, getModuleByIdOrSlug } from "@/lib/course/data";
 import { ACCENT_STYLES } from "@/lib/course/theme";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 interface LabPageProps {
   params: Promise<{ moduleId: string; labId: string }>;
+}
+
+export async function generateStaticParams() {
+  const { modules } = await getAllModules();
+  return modules.flatMap((module) =>
+    [module.id, module.slug].flatMap((moduleId) =>
+      module.labs.flatMap((lab) => [
+        { moduleId, labId: lab.id },
+        { moduleId, labId: lab.slug },
+      ]),
+    ),
+  );
 }
 
 export async function generateMetadata({

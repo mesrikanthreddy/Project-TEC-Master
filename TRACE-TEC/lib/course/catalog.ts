@@ -10,7 +10,7 @@ import { ADDITIONAL_LAB_STEPS } from "./lab-content";
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Stable identifiers
- * Shared by the data layer, API routes and client stores.
+ * Shared by the data layer and client stores.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 export const FOUNDATIONS_SLUG = "foundations";

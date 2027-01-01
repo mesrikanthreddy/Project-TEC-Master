@@ -2,10 +2,8 @@ import type {
   CourseModule,
   DashboardData,
   LabDetail,
-  LabStep,
   LessonDetail,
   ModuleDetail,
-  ProgressResponse,
 } from "@/lib/types";
 import {
   CATALOG_LABS,
@@ -16,7 +14,6 @@ import {
   findCatalogLesson,
   getAllCatalogCourseModules,
   getCatalogCourseModule,
-  getCatalogLabById,
   getCatalogLabSteps,
 } from "./catalog";
 import { readContentFile } from "./content";
@@ -36,16 +33,6 @@ function moduleDetailFromMeta(meta: {
     title: meta.title,
     shortTitle: meta.shortTitle,
     accent: meta.accent,
-  };
-}
-
-function emptyProgressResponse(): ProgressResponse {
-  return {
-    user: null,
-    progress: [],
-    submissions: [],
-    summary: { lessonsCompleted: 0, labsCompleted: 0, submissionsCount: 0 },
-    source: "browser-local",
   };
 }
 
@@ -101,27 +88,6 @@ export async function getLab(
     steps,
     source: "catalog",
   };
-}
-
-export async function resolveLabForScoring(
-  labIdOrSlug: string,
-): Promise<{
-  steps: LabStep[];
-  source: "catalog";
-} | null> {
-  const match = getCatalogLabById(labIdOrSlug);
-  if (!match) return null;
-
-  const steps = getCatalogLabSteps(match.lab.id);
-  if (!steps) {
-    throw new Error(`No bundled steps are configured for ${match.lab.id}`);
-  }
-
-  return { steps, source: "catalog" };
-}
-
-export async function getProgressSnapshot(): Promise<ProgressResponse> {
-  return emptyProgressResponse();
 }
 
 export async function getDashboardData(): Promise<DashboardData> {

@@ -4,8 +4,6 @@ import { ArrowLeft } from "lucide-react";
 import { DashboardView } from "@/components/dashboard/DashboardView";
 import { getAllModules, getDashboardData } from "@/lib/course/data";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Learner dashboard",
   description:

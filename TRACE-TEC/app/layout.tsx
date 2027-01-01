@@ -30,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ytt.global",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://trace-tec.ytt.global",
   ),
   title: {
     default: "Trace TEC — Visual Digital Forensics Course",

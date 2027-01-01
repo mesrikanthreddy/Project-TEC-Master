@@ -156,60 +156,16 @@ export interface LabDetail {
   source: DataSource;
 }
 
-export type DataSource = "catalog" | "browser-local";
-
-export interface ProgressRecord {
-  id: string;
-  lessonId: string | null;
-  labId: string | null;
-  completed: boolean;
-  completedAt: string | null;
-}
-
-export interface SubmissionRecord {
-  id: string;
-  labId: string;
-  score: number | null;
-  createdAt: string;
-}
-
-export interface ProgressSummary {
-  lessonsCompleted: number;
-  labsCompleted: number;
-  submissionsCount: number;
-}
-
-export interface ProgressResponse {
-  user: {
-    id: string;
-    email: string;
-    name: string;
-    role: "STUDENT" | "INSTRUCTOR";
-  } | null;
-  progress: ProgressRecord[];
-  submissions: SubmissionRecord[];
-  summary: ProgressSummary;
-  source: DataSource;
-}
+export type DataSource = "catalog";
 
 export interface DashboardData {
   user: { name: string };
 }
 
-export interface LabSubmitResponse {
-  submissionId: string | null;
-  persisted: false;
+export interface LabResult {
   score: number;
   correct: number;
   total: number;
   results: Array<{ stepId: string; correct: boolean }>;
   passed: boolean;
-  source: "catalog";
-}
-
-/** Shape returned by GET /api/modules. */
-export interface ModulesApiResponse {
-  modules: CourseModule[];
-  source: "catalog";
-  count: number;
 }

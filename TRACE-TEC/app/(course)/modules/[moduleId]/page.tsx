@@ -25,8 +25,6 @@ import { getAllModules, getModuleByIdOrSlug } from "@/lib/course/data";
 import { ACCENT_STYLES } from "@/lib/course/theme";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 /** Static icon switch so the hero icon is never created during render. */
 function ModuleHeroIcon({
   name,
@@ -55,6 +53,14 @@ function ModuleHeroIcon({
 
 interface ModulePageProps {
   params: Promise<{ moduleId: string }>;
+}
+
+export async function generateStaticParams() {
+  const { modules } = await getAllModules();
+  return modules.flatMap((module) => [
+    { moduleId: module.id },
+    { moduleId: module.slug },
+  ]);
 }
 
 export async function generateMetadata({

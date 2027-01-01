@@ -5,14 +5,24 @@ import { ArrowLeft, BookOpen, Clock3 } from "lucide-react";
 import { LessonFooter } from "@/components/course/LessonFooter";
 import { ModuleSidebar } from "@/components/layout/ModuleSidebar";
 import { LessonContent } from "@/components/mdx/LessonContent";
-import { getLesson, getModuleByIdOrSlug } from "@/lib/course/data";
+import { getAllModules, getLesson, getModuleByIdOrSlug } from "@/lib/course/data";
 import { ACCENT_STYLES } from "@/lib/course/theme";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 interface LessonPageProps {
   params: Promise<{ moduleId: string; lessonId: string }>;
+}
+
+export async function generateStaticParams() {
+  const { modules } = await getAllModules();
+  return modules.flatMap((module) =>
+    [module.id, module.slug].flatMap((moduleId) =>
+      module.lessons.flatMap((lesson) => [
+        { moduleId, lessonId: lesson.id },
+        { moduleId, lessonId: lesson.slug },
+      ]),
+    ),
+  );
 }
 
 export async function generateMetadata({

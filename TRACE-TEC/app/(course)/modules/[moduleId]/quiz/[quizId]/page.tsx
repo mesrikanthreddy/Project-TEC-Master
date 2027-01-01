@@ -4,14 +4,22 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ListChecks, Target } from "lucide-react";
 import { ModuleSidebar } from "@/components/layout/ModuleSidebar";
 import { QuizRunner } from "@/components/quiz/QuizRunner";
-import { getModuleByIdOrSlug } from "@/lib/course/data";
+import { getAllModules, getModuleByIdOrSlug } from "@/lib/course/data";
 import { ACCENT_STYLES } from "@/lib/course/theme";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 interface QuizPageProps {
   params: Promise<{ moduleId: string; quizId: string }>;
+}
+
+export async function generateStaticParams() {
+  const { modules } = await getAllModules();
+  return modules.flatMap((module) =>
+    [module.id, module.slug].flatMap((moduleId) => [
+      { moduleId, quizId: module.quiz.id },
+      { moduleId, quizId: module.quiz.slug },
+    ]),
+  );
 }
 
 export async function generateMetadata({
